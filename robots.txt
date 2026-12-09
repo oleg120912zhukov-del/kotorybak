@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oleg120912zhukov-del.github.io/kotorybak/sitemap.xml
