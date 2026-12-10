@@ -1,0 +1,8 @@
+{
+  "appId": "ru.kotorybak.game",
+  "appName": "КотоРыбак",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
