@@ -50,6 +50,35 @@ jobs:
         working-directory: android-app
         run: npx cap sync android
 
+      - name: Apply custom launcher icon
+        working-directory: android-app
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          source = Image.open("icon.png").convert("RGBA")
+          sizes = {
+              "mdpi": (48, 108),
+              "hdpi": (72, 162),
+              "xhdpi": (96, 216),
+              "xxhdpi": (144, 324),
+              "xxxhdpi": (192, 432),
+          }
+          resources = Path("android/app/src/main/res")
+          for density, (launcher_size, foreground_size) in sizes.items():
+              target = resources / f"mipmap-{density}"
+              target.mkdir(parents=True, exist_ok=True)
+              for filename, size in (
+                  ("ic_launcher.png", launcher_size),
+                  ("ic_launcher_round.png", launcher_size),
+                  ("ic_launcher_foreground.png", foreground_size),
+              ):
+                  image = source.resize((size, size), Image.Resampling.NEAREST)
+                  image.save(target / filename, format="PNG", optimize=True)
+          PY
+
       - name: Build debug APK
         working-directory: android-app/android
         run: |
